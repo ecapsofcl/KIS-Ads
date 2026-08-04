@@ -8,7 +8,8 @@ const FORM_ENTRIES = {
   name:    "entry.900055850",
   email:   "entry.1167267922",
   phone:   "entry.364600811",
-  product: "entry.832665642"
+  product: "entry.832665642",
+  pack:    "entry.43338151"
 };
 
 // 2) Products — prices/URLs match store.caps.in as of Aug 2026.
@@ -129,6 +130,7 @@ function submitToGoogleForm(data) {
   body.append(FORM_ENTRIES.email, data.email);
   body.append(FORM_ENTRIES.phone, data.phone);
   body.append(FORM_ENTRIES.product, data.product);
+  body.append(FORM_ENTRIES.pack, data.pack);
 
   return fetch(GOOGLE_FORM_ACTION, {
     method: "POST",
@@ -174,7 +176,8 @@ form.addEventListener("submit", async (event) => {
     name,
     email,
     phone,
-    product: `${TIER_LABELS[tier]} — ${product.label} (${formatRupees(product.price)})`
+    product: TIER_LABELS[tier],
+    pack: `${product.label} — ${formatRupees(product.price)}`
   });
 
   window.location.href = product.url;
